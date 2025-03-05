@@ -54,7 +54,7 @@ export function mintTokenCommand() {
 
       if (!options.mint) {
         return errorOutro(
-          "Please provide a mint address -m <ADDRESS_OR_KEYPAIR_FILEPATH>",
+          "Please provide a mint address or keypair -m <ADDRESS_OR_KEYPAIR_FILEPATH>",
           "No mint address provided",
         );
       }
@@ -165,12 +165,12 @@ export function mintTokenCommand() {
         destination: destination,
       });
 
-      spinner.text = `Minting '${options.amount}' ${tokenPlurality} to: ${payer.address}`;
+      spinner.text = `Minting '${options.amount}' ${tokenPlurality} to: ${destination}`;
       let signature = await sendAndConfirmTransaction(
         await signTransactionMessageWithSigners(mintTokensTx),
       );
       spinner.succeed(
-        `Minted '${options.amount}' ${tokenPlurality} to: ${payer.address}`,
+        `Minted '${options.amount}' ${tokenPlurality} to: ${destination}`,
       );
       console.log(
         " ",
